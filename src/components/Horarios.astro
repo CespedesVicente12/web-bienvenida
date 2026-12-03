@@ -1,0 +1,23 @@
+---
+import { horarios } from '../data/bienvenida';
+import TarjetaDesplegable from './TarjetaDesplegable.astro';
+---
+
+<section id="horarios" class="seccion">
+	<div class="contenedor">
+		<p class="eyebrow">Organización</p>
+		<h2>Horarios</h2>
+		<p class="seccion__intro">Haga clic en cada tarjeta para ver el detalle.</p>
+		<div class="desplegables">
+			{
+				horarios.map((h) => (
+					<TarjetaDesplegable titulo={h.titulo} resumen={h.resumen}>
+						<ul>
+							{h.detalle.map((linea) => <li>{linea}</li>)}
+						</ul>
+					</TarjetaDesplegable>
+				))
+			}
+		</div>
+	</div>
+</section>

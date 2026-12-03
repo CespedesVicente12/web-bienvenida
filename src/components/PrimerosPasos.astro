@@ -1,0 +1,14 @@
+---
+import { pasos } from '../data/bienvenida';
+import Paso from './Paso.astro';
+---
+
+<section id="primeros-pasos" class="seccion seccion--clara">
+	<div class="contenedor">
+		<p class="eyebrow">Su incorporación</p>
+		<h2>Primeros pasos</h2>
+		<ol class="pasos">
+			{pasos.map((p) => <Paso numero={p.numero} titulo={p.titulo} texto={p.texto} />)}
+		</ol>
+	</div>
+</section>

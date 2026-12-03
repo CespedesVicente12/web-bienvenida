@@ -1,0 +1,607 @@
+/* ==========================================================
+   Variables
+   ========================================================== */
+:root {
+	--fondo: #0a0a0a;
+	--superficie: #111111;
+	--superficie-2: #161616;
+	--borde: #2a2a2a;
+	--amarillo: #f5d20b;
+	--amarillo-hover: #ffe03a;
+	--acento-texto: var(--amarillo); /* amarillo usado como color de texto */
+	--texto: #ffffff;
+	--texto-suave: #c4c4c4;
+	--texto-tenue: #8c8c8c;
+	--radio: 14px;
+	--fuente: 'Inter', 'Segoe UI', system-ui, sans-serif;
+}
+
+/* ==========================================================
+   Base
+   ========================================================== */
+* {
+	box-sizing: border-box;
+}
+
+html {
+	scroll-behavior: smooth;
+}
+
+body {
+	margin: 0;
+	font-family: var(--fuente);
+	font-size: 1.0625rem;
+	line-height: 1.7;
+	color: var(--texto-suave);
+	background: var(--fondo);
+}
+
+h1,
+h2,
+h3 {
+	font-family: var(--fuente);
+	color: var(--texto);
+	font-weight: 800;
+	letter-spacing: -0.02em;
+	line-height: 1.15;
+	margin: 0 0 0.75rem;
+}
+
+h2 {
+	font-size: clamp(1.9rem, 4vw, 2.5rem);
+}
+
+h3 {
+	font-size: 1.2rem;
+	font-weight: 700;
+	letter-spacing: -0.01em;
+}
+
+p {
+	margin: 0 0 1rem;
+}
+
+::selection {
+	background: var(--amarillo);
+	color: #000;
+}
+
+/* ==========================================================
+   Utilidades
+   ========================================================== */
+.contenedor {
+	width: min(1080px, 100% - 2.5rem);
+	margin-inline: auto;
+}
+
+.eyebrow {
+	font-size: 0.78rem;
+	font-weight: 600;
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+	color: var(--acento-texto);
+	margin-bottom: 0.75rem;
+}
+
+.etiqueta {
+	display: inline-block;
+	background: var(--amarillo);
+	color: #000;
+	font-size: 0.75rem;
+	font-weight: 800;
+	letter-spacing: 0.1em;
+	text-transform: uppercase;
+	padding: 0.4rem 0.9rem;
+	border-radius: 999px;
+	margin-bottom: 1.5rem;
+}
+
+.marca {
+	font-size: 1.35rem;
+	font-weight: 800;
+	letter-spacing: -0.02em;
+	color: var(--texto);
+}
+
+.marca span {
+	color: var(--amarillo);
+}
+
+.seccion {
+	padding-block: clamp(4rem, 9vw, 6rem);
+}
+
+/* Secciones claras: redefinen las variables para que todo
+   lo que esté dentro se adapte automáticamente al fondo blanco */
+.seccion--clara {
+	--texto: #0a0a0a;
+	--texto-suave: #3a3a3a;
+	--texto-tenue: #5f5f5f;
+	--superficie-2: #f6f6f4;
+	--borde: #e6e6e3;
+	--acento-texto: #8a6d00;
+	background: #ffffff;
+	color: var(--texto-suave);
+}
+
+/* ==========================================================
+   Header
+   ========================================================== */
+.topbar {
+	position: sticky;
+	top: 0;
+	z-index: 10;
+	background: rgba(10, 10, 10, 0.85);
+	backdrop-filter: blur(10px);
+	border-bottom: 1px solid transparent;
+}
+
+.topbar__inner {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 1rem;
+	padding-block: 1.1rem;
+}
+
+.topbar nav {
+	display: flex;
+	gap: 1.75rem;
+}
+
+.topbar nav a {
+	color: var(--texto-suave);
+	text-decoration: none;
+	font-size: 0.92rem;
+	font-weight: 500;
+	transition: color 0.2s;
+}
+
+.topbar nav a:hover {
+	color: var(--amarillo);
+}
+
+/* ==========================================================
+   Hero
+   ========================================================== */
+.hero {
+	background: var(--fondo);
+	padding-block: clamp(4rem, 10vw, 7rem);
+}
+
+.hero__inner {
+	max-width: 1080px;
+}
+
+.hero h1 {
+	font-size: clamp(2.4rem, 6vw, 3.6rem);
+	max-width: 760px;
+}
+
+.hero h1 span {
+	color: var(--amarillo);
+}
+
+.hero__texto {
+	font-size: 1.15rem;
+	color: var(--texto-suave);
+	max-width: 640px;
+	margin-bottom: 2.25rem;
+}
+
+.boton {
+	display: inline-block;
+	padding: 0.85rem 1.6rem;
+	background: var(--amarillo);
+	color: #000;
+	text-decoration: none;
+	font-weight: 700;
+	font-size: 0.95rem;
+	border-radius: 999px;
+	transition: background 0.2s, transform 0.2s;
+}
+
+.boton:hover {
+	background: var(--amarillo-hover);
+	transform: translateY(-1px);
+}
+
+/* ==========================================================
+   Carta de bienvenida
+   ========================================================== */
+.carta {
+	max-width: 760px;
+	background: var(--superficie-2);
+	border: 1px solid var(--borde);
+	border-radius: var(--radio);
+	padding: clamp(2rem, 5vw, 3rem);
+}
+
+.carta p {
+	color: var(--texto-suave);
+}
+
+.carta .firma {
+	margin-top: 2rem;
+	color: var(--texto-tenue);
+}
+
+.firma strong {
+	color: var(--texto);
+}
+
+/* ==========================================================
+   Valores
+   ========================================================== */
+.grilla {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+	gap: 1rem;
+	margin-top: 2.5rem;
+}
+
+.tarjeta {
+	background: var(--superficie-2);
+	border: 1px solid var(--borde);
+	border-radius: var(--radio);
+	padding: 1.75rem 1.5rem;
+	transition: border-color 0.2s;
+}
+
+.tarjeta:hover {
+	border-color: var(--amarillo);
+}
+
+.tarjeta::before {
+	content: '';
+	display: block;
+	width: 10px;
+	height: 10px;
+	border-radius: 50%;
+	background: var(--amarillo);
+	margin-bottom: 1.1rem;
+}
+
+.tarjeta p {
+	color: var(--texto-tenue);
+	margin: 0;
+	font-size: 0.97rem;
+}
+
+/* ==========================================================
+   Primeros pasos
+   ========================================================== */
+.pasos {
+	list-style: none;
+	padding: 0;
+	margin: 2.5rem 0 0;
+	display: grid;
+	gap: 1rem;
+}
+
+.paso {
+	display: flex;
+	gap: 1.5rem;
+	align-items: flex-start;
+	padding: 1.5rem;
+	background: var(--superficie-2);
+	border: 1px solid var(--borde);
+	border-radius: var(--radio);
+}
+
+.paso__numero {
+	font-size: 1.9rem;
+	font-weight: 800;
+	color: var(--acento-texto);
+	line-height: 1;
+	min-width: 3rem;
+}
+
+.paso p {
+	color: var(--texto-tenue);
+	margin: 0;
+}
+
+/* ==========================================================
+   Horarios (tarjetas desplegables)
+   ========================================================== */
+.seccion__intro {
+	color: var(--texto-tenue);
+}
+
+.desplegables {
+	display: grid;
+	gap: 1rem;
+	margin-top: 2rem;
+}
+
+.desplegable {
+	background: var(--superficie-2);
+	border: 1px solid var(--borde);
+	border-radius: var(--radio);
+	transition: border-color 0.2s;
+	/* permite animar la apertura en navegadores compatibles */
+	interpolate-size: allow-keywords;
+}
+
+.desplegable:hover,
+.desplegable[open] {
+	border-color: var(--amarillo);
+}
+
+.desplegable__cabecera {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 1rem;
+	padding: 1.4rem 1.5rem;
+	cursor: pointer;
+	list-style: none;
+}
+
+.desplegable__cabecera::-webkit-details-marker {
+	display: none;
+}
+
+.desplegable__cabecera:focus-visible {
+	outline: 2px solid var(--amarillo);
+	outline-offset: 3px;
+	border-radius: var(--radio);
+}
+
+.desplegable__cabecera h3 {
+	margin: 0;
+}
+
+.desplegable__resumen {
+	margin: 0.15rem 0 0;
+	color: var(--acento-texto);
+	font-weight: 600;
+	font-size: 0.95rem;
+}
+
+/* Icono + que se convierte en − al abrir */
+.desplegable__icono {
+	position: relative;
+	flex-shrink: 0;
+	width: 2.25rem;
+	height: 2.25rem;
+	border-radius: 50%;
+	border: 1px solid var(--borde);
+	transition: background 0.2s, border-color 0.2s;
+}
+
+.desplegable__icono::before,
+.desplegable__icono::after {
+	content: '';
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	width: 12px;
+	height: 2px;
+	background: var(--texto);
+	translate: -50% -50%;
+	transition: rotate 0.25s, background 0.2s;
+}
+
+.desplegable__icono::after {
+	rotate: 90deg;
+}
+
+.desplegable[open] .desplegable__icono {
+	background: var(--amarillo);
+	border-color: var(--amarillo);
+}
+
+.desplegable[open] .desplegable__icono::before,
+.desplegable[open] .desplegable__icono::after {
+	background: #000;
+}
+
+.desplegable[open] .desplegable__icono::after {
+	rotate: 0deg;
+}
+
+.desplegable::details-content {
+	block-size: 0;
+	overflow: hidden;
+	transition: block-size 0.3s ease, content-visibility 0.3s allow-discrete;
+}
+
+.desplegable[open]::details-content {
+	block-size: auto;
+}
+
+.desplegable__contenido {
+	padding: 0 1.5rem 1.4rem;
+	border-top: 1px solid var(--borde);
+	margin-inline: 1.5rem;
+	padding-inline: 0;
+	padding-top: 1.1rem;
+}
+
+.desplegable__contenido ul {
+	margin: 0;
+	padding-left: 1.2rem;
+	color: var(--texto-tenue);
+}
+
+.desplegable__contenido li + li {
+	margin-top: 0.35rem;
+}
+
+.desplegable__contenido li::marker {
+	color: var(--amarillo);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.desplegable::details-content,
+	.desplegable__icono::before,
+	.desplegable__icono::after {
+		transition: none;
+	}
+}
+
+/* ==========================================================
+   Herramientas y accesos
+   ========================================================== */
+.leyenda {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.75rem 1.75rem;
+	margin-top: 1.5rem;
+	font-size: 0.9rem;
+	color: var(--texto-tenue);
+}
+
+.leyenda > span {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.5rem;
+}
+
+.categoria {
+	margin-top: 3rem;
+}
+
+.categoria__titulo {
+	font-size: 0.85rem;
+	font-weight: 700;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+	color: var(--texto-tenue);
+	padding-bottom: 0.75rem;
+	border-bottom: 1px solid var(--borde);
+}
+
+.grilla--herramientas {
+	margin-top: 1.25rem;
+}
+
+.herramienta {
+	background: var(--superficie-2);
+	border: 1px solid var(--borde);
+	border-radius: var(--radio);
+	padding: 1.5rem;
+	transition: border-color 0.2s, transform 0.2s;
+}
+
+.herramienta:hover {
+	border-color: var(--amarillo);
+	transform: translateY(-2px);
+}
+
+.herramienta__cabecera {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	margin-bottom: 1.1rem;
+}
+
+.herramienta__inicial {
+	display: grid;
+	place-items: center;
+	width: 2.5rem;
+	height: 2.5rem;
+	border-radius: 10px;
+	background: var(--fondo);
+	color: var(--amarillo);
+	font-weight: 800;
+	font-size: 1.1rem;
+}
+
+.herramienta h4 {
+	margin: 0 0 0.4rem;
+	font-size: 1.1rem;
+	font-weight: 700;
+	color: var(--texto);
+}
+
+.herramienta p {
+	margin: 0;
+	font-size: 0.95rem;
+	color: var(--texto-tenue);
+}
+
+.insignia {
+	display: inline-block;
+	font-size: 0.7rem;
+	font-weight: 700;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+	padding: 0.2rem 0.6rem;
+	border-radius: 999px;
+	white-space: nowrap;
+}
+
+.insignia--acceso {
+	background: var(--amarillo);
+	color: #000;
+}
+
+.insignia--instalacion {
+	border: 1px solid var(--texto-tenue);
+	color: var(--texto);
+}
+
+/* ==========================================================
+   Cierre
+   ========================================================== */
+.cierre {
+	padding-block: 5rem;
+	text-align: center;
+}
+
+.cita {
+	font-size: clamp(1.4rem, 3vw, 1.9rem);
+	font-weight: 800;
+	letter-spacing: -0.02em;
+	line-height: 1.3;
+	color: var(--texto);
+	max-width: 760px;
+	margin: 0 auto;
+}
+
+.cita span {
+	color: var(--acento-texto);
+}
+
+/* ==========================================================
+   Footer
+   ========================================================== */
+.pie {
+	background: var(--fondo);
+	border-top: 1px solid var(--borde);
+	color: var(--texto-tenue);
+	padding-block: 2.5rem;
+	text-align: center;
+	font-size: 0.9rem;
+}
+
+.pie .marca {
+	display: block;
+	margin-bottom: 0.5rem;
+}
+
+.pie p {
+	margin: 0;
+}
+
+/* ==========================================================
+   Responsive
+   ========================================================== */
+@media (max-width: 640px) {
+	.topbar nav {
+		display: none;
+	}
+
+	.paso {
+		gap: 1rem;
+		padding: 1.25rem;
+	}
+
+	.paso__numero {
+		font-size: 1.6rem;
+		min-width: 2.25rem;
+	}
+}

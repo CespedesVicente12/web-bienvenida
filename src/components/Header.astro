@@ -1,0 +1,12 @@
+---
+import { secciones } from '../data/bienvenida';
+---
+
+<header class="topbar">
+	<div class="contenedor topbar__inner">
+		<span class="marca">Gatblac<span>.</span></span>
+		<nav aria-label="Secciones">
+			{secciones.map((s) => <a href={`#${s.id}`}>{s.titulo}</a>)}
+		</nav>
+	</div>
+</header>

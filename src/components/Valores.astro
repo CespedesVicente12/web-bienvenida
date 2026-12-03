@@ -1,0 +1,14 @@
+---
+import { valores } from '../data/bienvenida';
+import TarjetaValor from './TarjetaValor.astro';
+---
+
+<section id="valores" class="seccion">
+	<div class="contenedor">
+		<p class="eyebrow">Nuestra cultura</p>
+		<h2>Los valores que nos guían</h2>
+		<div class="grilla">
+			{valores.map((v) => <TarjetaValor titulo={v.titulo} texto={v.texto} />)}
+		</div>
+	</div>
+</section>

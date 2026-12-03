@@ -1,0 +1,13 @@
+---
+interface Props {
+	titulo: string;
+	texto: string;
+}
+
+const { titulo, texto } = Astro.props;
+---
+
+<article class="tarjeta">
+	<h3>{titulo}</h3>
+	<p>{texto}</p>
+</article>

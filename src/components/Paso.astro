@@ -1,0 +1,17 @@
+---
+interface Props {
+	numero: string;
+	titulo: string;
+	texto: string;
+}
+
+const { numero, titulo, texto } = Astro.props;
+---
+
+<li class="paso">
+	<span class="paso__numero">{numero}</span>
+	<div>
+		<h3>{titulo}</h3>
+		<p>{texto}</p>
+	</div>
+</li>

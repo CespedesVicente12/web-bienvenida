@@ -1,0 +1,22 @@
+---
+interface Props {
+	titulo: string;
+	resumen?: string;
+	abierta?: boolean;
+}
+
+const { titulo, resumen, abierta = false } = Astro.props;
+---
+
+<details class="desplegable" open={abierta}>
+	<summary class="desplegable__cabecera">
+		<div>
+			<h3>{titulo}</h3>
+			{resumen && <p class="desplegable__resumen">{resumen}</p>}
+		</div>
+		<span class="desplegable__icono" aria-hidden="true"></span>
+	</summary>
+	<div class="desplegable__contenido">
+		<slot />
+	</div>
+</details>

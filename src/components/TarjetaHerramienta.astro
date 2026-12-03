@@ -1,0 +1,19 @@
+---
+interface Props {
+	nombre: string;
+	tipo: string;
+	texto: string;
+}
+
+const { nombre, tipo, texto } = Astro.props;
+const claseTipo = tipo === 'Instalación' ? 'insignia--instalacion' : 'insignia--acceso';
+---
+
+<article class="herramienta">
+	<div class="herramienta__cabecera">
+		<span class="herramienta__inicial" aria-hidden="true">{nombre.charAt(0)}</span>
+		<span class:list={['insignia', claseTipo]}>{tipo}</span>
+	</div>
+	<h4>{nombre}</h4>
+	<p>{texto}</p>
+</article>

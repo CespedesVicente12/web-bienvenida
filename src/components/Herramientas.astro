@@ -1,0 +1,33 @@
+---
+import { herramientas } from '../data/bienvenida';
+import TarjetaHerramienta from './TarjetaHerramienta.astro';
+---
+
+<section id="herramientas" class="seccion seccion--clara">
+	<div class="contenedor">
+		<p class="eyebrow">Su espacio de trabajo</p>
+		<h2>Herramientas y accesos</h2>
+		<p class="seccion__intro">
+			Estas son las herramientas que utilizará durante su práctica. Su tutor/a le indicará cómo
+			activar cada acceso durante la inducción.
+		</p>
+
+		<div class="leyenda">
+			<span><span class="insignia insignia--acceso">Acceso</span> Cuenta que se le habilitará</span>
+			<span><span class="insignia insignia--instalacion">Instalación</span> Programa que debe instalar en su equipo</span>
+		</div>
+
+		{
+			herramientas.map((grupo) => (
+				<div class="categoria">
+					<h3 class="categoria__titulo">{grupo.categoria}</h3>
+					<div class="grilla grilla--herramientas">
+						{grupo.items.map((h) => (
+							<TarjetaHerramienta nombre={h.nombre} tipo={h.tipo} texto={h.texto} />
+						))}
+					</div>
+				</div>
+			))
+		}
+	</div>
+</section>
